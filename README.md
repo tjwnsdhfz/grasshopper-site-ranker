@@ -59,4 +59,6 @@ We exercised the chart’s mouse handler at rank-label coordinates and checked 2
 
 **Scope** · Early-stage housing studies. The search samples layouts. Sun and view metrics use a single façade sample per unit and simplified obstruction geometry. The results do not certify building code, daylight, fire access or development yield. Existing baked geometry stays fixed. Always check stage 14 before export.
 
-[MIT license](LICENSE) · [Related transparent canvas exporter](https://github.com/tjwnsdhfz/grasshopper-canvas-export). If you find this useful, a star helps others discover it. Report issues with your Rhino build and a small synthetic example. Keep private sites out of public reports.
+[MIT license](LICENSE) · [Model assumptions and scoring](skills/grasshopper-site-ranker/references/method.md)
+
+If this helps your practice, a star helps others discover the project. Please include your Rhino build and a small synthetic example in issue reports. Keep private sites out of public reports.

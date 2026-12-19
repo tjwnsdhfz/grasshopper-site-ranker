@@ -59,4 +59,6 @@ Codex에서는 `%USERPROFILE%\.codex\skills\grasshopper-site-ranker\SKILL.md`가
 
 이 도구는 초기 설계 비교용입니다. 표본 배치를 탐색하며 일조와 조망은 세대마다 정면 한 점과 단순화한 주변 건물로 추정합니다. 법규 적합성, 인허가용 일조, 소방 동선, 사업 수익성은 별도 검토가 필요합니다. 이미 Bake한 객체는 순위를 바꿔도 그대로 남습니다.
 
-[MIT 라이선스](LICENSE) · [투명 배경 그래스호퍼 이미지 출력 스킬](https://github.com/tjwnsdhfz/grasshopper-canvas-export). 도움이 됐다면 GitHub에서 Star를 눌러 주세요. 오류 제보에는 Rhino 빌드명과 공개 가능한 작은 예제를 함께 남겨 주세요.
+[MIT 라이선스](LICENSE) · [사용법과 계산 기준](skills/grasshopper-site-ranker/references/method.ko.md)
+
+도움이 됐다면 GitHub에서 Star를 눌러 주세요. 오류 제보에는 Rhino 빌드명과 공개 가능한 작은 예제를 함께 남겨 주세요.
