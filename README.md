@@ -4,6 +4,8 @@
 
 [Download the Grasshopper definition](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker.gh) · [Try an irregular site](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/Irregular.gh) · [Install the skill](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/grasshopper-site-ranker.zip) · [한국어](README.ko.md)
 
+[**Try seven sites in your browser**](https://tjwnsdhfz.github.io/grasshopper-site-ranker/#courtyard/1/en) · Compare three recorded ranks per site without Rhino.
+
 [![Courtyard and irregular site massing changes with the selected blue line in the Grasshopper ranking chart](assets/rank-switch.gif)](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker-demo.mp4)
 
 [Watch all seven cases · 42 seconds](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker-demo.mp4). The animation pairs native Rhino viewport captures with the corresponding chart after each test click. Timing is set for comparison.

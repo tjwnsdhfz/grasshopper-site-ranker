@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Ranker · Grasshopper housing studies</title>
+<meta name="description" content="Explore 21 saved housing layouts across seven sites. Compare native Rhino previews, unit counts, floor area and coverage, then try the Grasshopper definition.">
+<meta property="og:title" content="Site Ranker · Explore 21 housing layouts">
+<meta property="og:description" content="Switch sites and ranks to compare saved Rhino models. Download the Grasshopper definition for your own study.">
+<meta property="og:image" content="https://tjwnsdhfz.github.io/grasshopper-site-ranker/assets/courtyard-1-view.png">
+<meta name="theme-color" content="#f3f5f7">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <div class="brand"><img src="mark.svg" alt="" width="33" height="33">Site Ranker<span>Grasshopper</span></div>
+  <nav aria-label="Links">
+   <div class="languages"><button lang="en" data-lang="en">EN</button><button lang="ko" data-lang="ko">한국어</button></div>
+   <a class="github" href="https://github.com/tjwnsdhfz/grasshopper-site-ranker">GitHub ↗</a>
+   <a class="download" href="https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker.gh"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span data-t="download">Get the .gh file</span></a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <div class="intro">
+  <div><h1 data-t="title">Compare housing layouts</h1>
+  <p data-t="lead">Pick a site and a rank to see how the buildings and numbers change.</p></div>
+  <div class="status"><span data-t="saved">Saved Rhino previews</span><small data-t="notice">No live solver or uploads</small></div>
+ </div>
+ <div id="sites" class="sites" role="group" aria-label="Sites"></div>
+ <div class="mobileSites">
+  <button id="prev">←</button><label><span id="mobileIcon"></span><select id="mobileSelect" aria-label="Site"></select></label><button id="next">→</button>
+ </div>
+ <section class="study">
+  <div class="model">
+   <div class="modelHead"><h2 id="caseName"></h2><span id="area"></span></div>
+   <button class="capture" id="modelButton"><img id="view" src="assets/courtyard-1-view.png" width="1080" height="640" fetchpriority="high" alt="Rhino perspective"><span class="expand">⤢</span></button>
+   <div class="modelFoot"><span id="chosen"></span><span id="budget"></span></div>
+  </div>
+  <div class="stats">
+   <div class="statsHead"><h2 data-t="select">Select a rank</h2><button id="copy" data-t="copy">Copy link</button></div>
+   <div id="ranks" role="group" aria-label="Rank"></div>
+   <div id="info" aria-live="polite" aria-atomic="true"></div>
+   <table id="table"></table>
+   <p class="footnote" data-t="footnote">Rank reflects a weighted score. The highest-ranked layout may have fewer homes.</p>
+  </div>
+ </section>
+ <section class="chart">
+  <div class="chartHead"><h2 data-t="chart">Top 15 · Native chart</h2><span data-t="blue">Blue line = selected rank</span></div>
+  <button id="chartButton" class="capture"><img id="chart" src="assets/courtyard-1-chart.png" width="1080" height="420" alt="Grasshopper chart"><span class="expand">⤢</span></button>
+  <p data-t="chartNote">The original chart is in Korean. From left to right, the axes show rank, homes, floor area ratio, coverage, buildings, tallest floor count, view, sunlight target met and average sunlight hours.</p>
+ </section>
+ <section class="end">
+  <div><h2 data-t="own">Try your own boundary</h2><p data-t="how">Open SiteRanker.gh in Rhino 8 for Windows. Set stage 01 to 07, then connect a closed horizontal polyline. Use these studies for early design comparisons only.</p></div>
+  <div class="cta"><a id="guide" href="https://github.com/tjwnsdhfz/grasshopper-site-ranker" data-t="guide">Get started on GitHub ↗</a><a href="https://github.com/tjwnsdhfz/grasshopper-site-ranker" id="star" data-t="star">☆ Star the project if it helps</a></div>
+ </section>
+ <noscript>Enable JavaScript to switch layouts. 순위를 선택하려면 자바스크립트를 켜 주세요.</noscript>
+</main>
+<footer class="wrap"><span>Site Ranker · MIT</span><a href="https://github.com/tjwnsdhfz/grasshopper-site-ranker/blob/main/examples/checks.csv" data-t="data">View sample data ↗</a></footer>
+<dialog id="zoom"><button id="close" aria-label="Close">×</button><div class="scroll"><img id="large" alt=""></div></dialog>
+</body>
+</html>

@@ -4,6 +4,8 @@
 
 [Grasshopper 파일 받기](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker.gh) · [비정형 대지 예제](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/Irregular.gh) · [스킬 ZIP](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/grasshopper-site-ranker.zip) · [English](README.md)
 
+[**브라우저에서 7개 대지 비교하기**](https://tjwnsdhfz.github.io/grasshopper-site-ranker/#courtyard/1/ko) · Rhino 없이 대지별로 실제 계산한 1·5·12위 화면을 비교할 수 있습니다.
+
 [![중정형과 비정형 대지에서 선택한 순위에 따라 바뀌는 배치안](assets/rank-switch.gif)](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker-demo.mp4)
 
 [7가지 대지의 전환 영상 · 42초](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker-demo.mp4)는 각 선택 직후 Rhino 뷰포트와 순위 그래프를 캡처해 비교하기 좋은 간격으로 편집했습니다.
