@@ -10,6 +10,8 @@
 
 [Watch all seven cases · 42 seconds](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker-demo.mp4). The animation pairs native Rhino viewport captures with the corresponding chart after each test click. Timing is set for comparison.
 
+[Would you trade 41 homes for a clearer view?](https://colab.research.google.com/github/tjwnsdhfz/grasshopper-site-ranker/blob/main/examples/compare.ipynb) Filter the top 15 irregular-site layouts by unit count and view score in Colab. [Share your choice](https://github.com/tjwnsdhfz/grasshopper-site-ranker/discussions/1).
+
 > **Irregular.gh uses internalized millimetre coordinates.** Open it in a millimetre Rhino document and check **12,408 m²** at stage 02. In other units use [rebuild_irregular.py](examples/rebuild_irregular.py) from the full checkout. The six built-in sites in SiteRanker.gh adapt to the Rhino model units.
 
 ## Try it without installing anything extra
