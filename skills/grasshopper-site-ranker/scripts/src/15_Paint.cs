@@ -1,0 +1,14 @@
+Component.Message="";
+Geometry=Colours=new object[0];
+if(Site==null)return;
+var geos=new List<GeometryBase>();var tones=new List<System.Drawing.Color>();
+Action<GeometryBase,System.Drawing.Color> add=(g,c)=>{if(g!=null&&g.IsValid){geos.Add(g);tones.Add(c);}};
+Func<int,System.Drawing.Color> rgb=h=>System.Drawing.Color.FromArgb((h>>16)&255,(h>>8)&255,h&255);
+add(Site,rgb(0x233c47));
+if(!Empty(Exclusions))foreach(var c in Exclusions)add(c,rgb(0xde5339));
+if(ShowContext&&!Empty(Neighbors))foreach(var b in Neighbors)add(b,rgb(0xc0c6c9));
+if(!Empty(Masses))foreach(var m in Masses)add(m,Body);
+if(ShowLines&&!Empty(Edges))foreach(var c in Edges)add(c,rgb(0x899ca9));
+var cols=new System.Drawing.Color[]{C0,C1,C2,C3};
+if(ShowCells&&!Empty(Panels)&&!Empty(Band))for(int i=0;i<Math.Min(Panels.Count,Band.Count);i++)add(Panels[i],cols[Band[i]]);
+Geometry=geos;Colours=tones;Component.Message=F("{0} items",geos.Count);

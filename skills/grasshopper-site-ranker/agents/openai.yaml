@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grasshopper Site Ranker"
+  short_description: "Generate site layouts and switch Rhino previews by rank"
+  default_prompt: "Use $grasshopper-site-ranker to generate ranked massing layouts for my site and verify click-to-preview in Rhino."

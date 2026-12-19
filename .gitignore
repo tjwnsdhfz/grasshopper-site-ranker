@@ -1,0 +1,10 @@
+*.3dm
+*.3dmbak
+*.gh.bak
+*.ghx.bak
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+.irb_history
