@@ -8,6 +8,8 @@
 
 [Watch all seven cases · 42 seconds](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker-demo.mp4). The animation pairs native Rhino viewport captures with the corresponding chart after each test click. Timing is set for comparison.
 
+> **Irregular.gh uses internalized millimetre coordinates.** Open it in a millimetre Rhino document and check **12,408 m²** at stage 02. In other units use [rebuild_irregular.py](examples/rebuild_irregular.py) from the full checkout. The six built-in sites in SiteRanker.gh adapt to the Rhino model units.
+
 ## Try it without installing anything extra
 
 Tested with **Rhino 8.30 for Windows**. The standalone definition uses built-in Grasshopper components, embedded C# and a Windows Forms chart. The canvas and chart have Korean labels with English stage names and port identifiers.

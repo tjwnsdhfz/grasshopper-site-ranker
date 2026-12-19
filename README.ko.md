@@ -8,6 +8,8 @@
 
 [7가지 대지의 전환 영상 · 42초](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker-demo.mp4)는 각 선택 직후 Rhino 뷰포트와 순위 그래프를 캡처해 비교하기 좋은 간격으로 편집했습니다.
 
+> **Irregular.gh의 내부 경계 좌표는 밀리미터입니다.** Rhino의 밀리미터 문서에서 열고 02단계에서 면적이 **12,408㎡**인지 확인하세요. 다른 단위라면 저장소를 내려받아 [rebuild_irregular.py](examples/rebuild_irregular.py)를 실행하세요. SiteRanker.gh에 내장된 여섯 대지는 모델 단위에 맞춰 변환됩니다.
+
 ## 바로 실행하기
 
 Windows용 Rhino 8.30에서 검증했습니다. 기본 Grasshopper 컴포넌트와 내장 C#, Windows Forms를 사용합니다. GH 파일만으로 실행할 수 있습니다.
