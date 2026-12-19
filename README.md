@@ -12,6 +12,8 @@
 
 [Would you trade 41 homes for a clearer view?](https://colab.research.google.com/github/tjwnsdhfz/grasshopper-site-ranker/blob/main/examples/compare.ipynb) Filter the top 15 irregular-site layouts by unit count and view score in Colab. [Share your choice](https://github.com/tjwnsdhfz/grasshopper-site-ranker/discussions/1).
 
+[Why does the scheme with 39 more homes rank fifth?](https://tjwnsdhfz.github.io/grasshopper-site-ranker/passage.html#en) Compare two 12-building layouts, then reproduce the daylight and view tradeoffs in Grasshopper.
+
 > **Irregular.gh uses internalized millimetre coordinates.** Open it in a millimetre Rhino document and check **12,408 m²** at stage 02. In other units use [rebuild_irregular.py](examples/rebuild_irregular.py) from the full checkout. The six built-in sites in SiteRanker.gh adapt to the Rhino model units.
 
 ## Try it without installing anything extra

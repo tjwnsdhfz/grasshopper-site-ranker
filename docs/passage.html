@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12동, 39세대 차이 · Grasshopper Site Ranker</title>
+<meta name="description" content="12m 중앙 통로를 비운 가상 대지에서 337세대와 376세대 배치안을 비교하고 Rhino 8의 Grasshopper에서 순위를 재현합니다.">
+<meta property="og:title" content="같은 12동, 39세대 더 많은 안이 왜 5위일까요?">
+<meta property="og:description" content="Rhino · Grasshopper에서 공동주택 두 안의 배치와 일조, 조망을 비교해 보세요.">
+<meta property="og:image" content="https://tjwnsdhfz.github.io/grasshopper-site-ranker/assets/corridor-1-view.png">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}
+:root{--text:#142239;--blue:#1055bf;--line:#d7deea;--muted:#52647c}
+html[lang="ko"] body [lang="en"],html[lang="en"] body [lang="ko"]{display:none}
+body{margin:0 auto;padding:0 4%;max-width:1280px;color:var(--text);background:#f4f6f9;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--blue);font-weight:650;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #de8405;outline-offset:3px}
+nav,.intro,article header,dl div,.tools,li div,footer,footer div,.brand,.switch{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{padding:14px 0;border-bottom:1px solid var(--line)}
+.brand{color:var(--text);font-size:20px;letter-spacing:-.04em;gap:10px}
+i{display:block;width:19px;height:19px;background:linear-gradient(90deg,var(--blue) 39%,transparent 39% 61%,var(--blue) 61%);transform:skewY(-12deg)}
+.switch{gap:2px;border:1px solid var(--line);border-radius:9px;padding:3px;background:white}
+.switch a{padding:5px 12px;font-size:13px;color:var(--muted)}
+.switch a[aria-current=true]{background:var(--text);color:white;border-radius:6px}
+.intro{padding:36px 0 30px;gap:32px}
+.tag,code,small{font:600 13px/1.5 Consolas,monospace;color:var(--blue);letter-spacing:.03em}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+h1{font-size:clamp(30px,3.1vw,44px);line-height:1.25;letter-spacing:-.05em;margin:8px 0 12px}
+p{color:#425470;max-width:790px}
+figure{flex:0 0 185px;text-align:center}
+svg{width:150px;display:block;margin:auto}
+figcaption,aside{font-size:13px;color:var(--muted)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+article header{padding:16px 5% 10px}
+h2{font-size:24px;letter-spacing:-.04em;line-height:1.25}
+small{font-weight:500;margin-left:6px;letter-spacing:0;color:var(--muted)}
+strong{font-size:34px;line-height:1.2;letter-spacing:-.04em;color:var(--blue)}
+strong span{font-size:15px;margin-left:4px;letter-spacing:0}
+.zoom{position:relative;display:block;cursor:zoom-in}
+.zoom span{position:absolute;right:12px;bottom:12px;background:#fffffff2;border-radius:6px;border:1px solid var(--line);padding:2px 10px}
+img{width:100%;height:auto;display:block}
+dl{padding:0 5%;font-size:15px}
+dl div{padding:7px 0;border-bottom:1px solid #e6ebf2}
+dt{color:var(--muted)}
+dd{font-weight:640}
+dl div:nth-child(n+4) dd{color:var(--blue)}
+.chart{display:block;padding:14px 5%;font-size:14px}
+aside{margin:15px 0 34px}
+.guide{border-top:2px solid var(--text);padding-top:24px}
+.tools,footer,footer div{flex-wrap:wrap}
+.download{font-size:15px;padding:10px 16px;background:var(--blue);color:white;border-radius:8px}
+ol{list-style:none;padding:0;margin:14px 0 0}
+li{border-block-start:1px solid var(--line);display:grid;grid-template-columns:34% 1fr;gap:24px;padding:20px 0}
+li div{align-items:flex-start;justify-content:flex-start}
+code{white-space:nowrap;padding-top:4px;min-width:61px}
+h3{font-size:17px;line-height:1.45;letter-spacing:-.02em}
+b{color:var(--text)}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{font-weight:650;cursor:pointer}
+details p{margin-top:10px}
+footer{border-top:1px solid var(--line);padding:25px 0 40px;font-size:15px}
+footer div{gap:22px}
+@media(max-width:880px){.intro{gap:18px}figure{flex-basis:145px}svg{width:126px}li{grid-template-columns:1fr;gap:8px}h2{font-size:21px}strong{font-size:29px}article header{gap:6px}small{margin-left:2px}}
+@media(max-width:700px){.pair{grid-template-columns:1fr}.intro{display:block;padding:24px 0 16px}figure{display:flex;align-items:center;gap:12px;margin-top:15px;text-align:left}svg{width:82px;margin:0}body{font-size:15px}h1{font-size:29px}.tools{gap:12px}footer div{gap:14px}aside{margin-bottom:22px}li div{gap:9px}}
+@media(max-width:390px){small{display:block}dl{font-size:14px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="https://github.com/tjwnsdhfz/grasshopper-site-ranker"><i></i>Site Ranker</a><div class="switch"><a href="#ko" hreflang="ko" id="koLink">한국어</a><a href="#en" hreflang="en" id="enLink">EN</a></div></nav>
+<main>
+<div class="intro"><section>
+<div class="tag">GRASSHOPPER &nbsp; / &nbsp; <span lang="ko">05 &nbsp; 중앙 통로형</span><span lang="en">05 &nbsp; CENTRAL PASSAGE</span></div>
+<h1><span lang="ko">같은 12동, 39세대 더 많은 안이 왜 5위일까요?</span><span lang="en">Why does the layout with 39 more homes rank fifth?</span></h1>
+<p><span lang="ko">두 안 모두 최고 14층입니다. 5위는 세대 수가 더 많지만, 1위는 평균 일조 시간이 0.92시간 더 길고 열린 조망선 비율이 14.6%p 높습니다.</span><span lang="en">Both schemes have 12 buildings and reach 14 storeys. Rank 5 fits more homes. Rank 1 gets 0.92 more hours of mean sunlight and has 14.6 percentage points more open sightlines.</span></p></section>
+<figure>
+<svg viewBox="-4 -4 182 111" role="img" aria-label="12 m central exclusion strip">
+<path d="M0 91L11 103H161L174 88V0H0Z" stroke="#526a87" fill="#e5eaf0" stroke-width="1.2"/>
+<path d="M79 0H91V103H79Z" fill="#1558cf"/>
+<path d="M35 51H79m12 0h43M73 48l6 3-6 3m24-6-6 3 6 3" stroke="#1558cf" fill="none" stroke-width="1.4"/>
+<text x="47" y="44" font-size="11" font-weight="bold" fill="#144ba9">12 m</text></svg>
+<figcaption><span lang="ko">가상 대지</span><span lang="en">Synthetic site</span> · 17,758.5 m²</figcaption></figure></div>
+<div class="pair"><article id="rank-1">
+<header><h2><span lang="ko">1위</span><span lang="en">Rank 1</span> <small>№ 0217</small></h2><strong>337<span lang="ko">세대</span><span lang="en"> homes</span></strong></header>
+<a href="assets/corridor-1-view.png" class="zoom"><img src="assets/corridor-1-view.png" width="1080" height="640" alt="Rhino · 1위 · Rank 1 · 337 homes"><span>↗</span></a>
+<dl><div><dt><span lang="ko">연면적</span><span lang="en">Floor area</span></dt><dd>32,132.99 m²</dd></div><div><dt><span lang="ko">용적률</span><span lang="en">Floor area ratio</span></dt><dd>180.944%</dd></div><div><dt><span lang="ko">건폐율</span><span lang="en">Site coverage</span></dt><dd>17.115%</dd></div><div><dt><span lang="ko">평균 일조</span><span lang="en">Mean sunlight</span></dt><dd>5.99 h</dd></div><div><dt><span lang="ko">일조 2시간 이상</span><span lang="en">At least 2 h of sun</span></dt><dd>98.2%</dd></div><div><dt><span lang="ko">열린 조망선</span><span lang="en">Open sightlines</span></dt><dd>69.6%</dd></div></dl>
+<a class="chart" href="assets/corridor-1-chart.png"><span lang="ko">1위 순위 그래프 원본</span><span lang="en">Open rank 1 chart</span> ↗</a>
+</article><article id="rank-5">
+<header><h2><span lang="ko">5위</span><span lang="en">Rank 5</span> <small>№ 0982</small></h2><strong>376<span lang="ko">세대</span><span lang="en"> homes</span></strong></header>
+<a href="assets/corridor-5-view.png" class="zoom"><img src="assets/corridor-5-view.png" width="1080" height="640" alt="Rhino · 5위 · Rank 5 · 376 homes"><span>↗</span></a>
+<dl><div><dt><span lang="ko">연면적</span><span lang="en">Floor area</span></dt><dd>35,670.96 m²</dd></div><div><dt><span lang="ko">용적률</span><span lang="en">Floor area ratio</span></dt><dd>200.867%</dd></div><div><dt><span lang="ko">건폐율</span><span lang="en">Site coverage</span></dt><dd>18.155%</dd></div><div><dt><span lang="ko">평균 일조</span><span lang="en">Mean sunlight</span></dt><dd>5.07 h</dd></div><div><dt><span lang="ko">일조 2시간 이상</span><span lang="en">At least 2 h of sun</span></dt><dd>85.1%</dd></div><div><dt><span lang="ko">열린 조망선</span><span lang="en">Open sightlines</span></dt><dd>55.0%</dd></div></dl>
+<a class="chart" href="assets/corridor-5-chart.png"><span lang="ko">5위 순위 그래프 원본</span><span lang="en">Open rank 5 chart</span> ↗</a>
+</article></div>
+<aside><span lang="ko">두 이미지는 Rhino 계산 결과를 저장한 화면입니다. 통로는 건물을 놓지 않도록 설정한 영역으로, 도로 지정이나 통행 가능 여부는 검토하지 않았습니다. 용적률과 건폐율의 분모는 통로를 포함한 대지 전체입니다.</span><span lang="en">The images are recorded Rhino results. The passage is a no-build strip. Road designation and access have not been assessed. Both area ratios use the full site, including the strip.</span></aside>
+<section class="guide">
+<div class="tools"><h2><span lang="ko">Grasshopper에서 재현하기</span><span lang="en">Recreate the study in Grasshopper</span></h2><a class="download" href="https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker.gh"><span lang="ko">SiteRanker.gh 받기</span><span lang="en">Get SiteRanker.gh</span> ↓</a></div>
+<ol><li><div><code>01 – 02</code><h3><span lang="ko">중앙 통로 비우기</span><span lang="en">Reserve the passage</span></h3></div><p><span lang="ko">Windows용 Rhino 8에서 단위를 지정한 문서와 Grasshopper를 열고, 코드를 검토한 뒤 <b>SiteRanker.gh</b>를 여세요. 01단계에서 <b>05 중앙 통로형</b>을 선택하고 02단계 대지면적이 17,758.5 m²인지 확인합니다. 폭 12 m의 제외 영역이 이미 들어 있습니다.</span><span lang="en">Open a Rhino 8 document on Windows with known units. Review the code and open <b>SiteRanker.gh</b> in Grasshopper. At stage 01 choose <b>05 중앙 통로형</b>. Check 17,758.5 m² at stage 02. The 12 m exclusion is built in.</span></p></li><li><div><code>05 – 10</code><h3><span lang="ko">같은 안들로 비교하기</span><span lang="en">Use the same candidate pool</span></h3></div><p><span lang="ko">기본 설정에서 05단계의 시드는 42, 탐색 수는 1,024입니다. 10단계에서 최소 공급 75%와 <b>가중 합계</b>를 확인하세요. 세대 수 50, 평균 일조 30, 조망 20의 가중치를 사용합니다. 이 사례에서는 77개 안이 공급 하한을 통과했습니다.</span><span lang="en">Keep the defaults, including seed 42 and 1,024 layouts at stage 05. At stage 10, check the 75% supply floor and <b>가중 합계</b> (weighted total). The weights are 50 for homes, 30 for mean sunlight and 20 for views. Here 77 options met the supply floor.</span></p></li><li><div><code>11 – 14</code><h3><span lang="ko">순위와 후보 번호 대조하기</span><span lang="en">Check the IDs in Rhino</span></h3></div><p><span lang="ko">11단계 그래프의 <b>1 → 5 → 1</b>을 차례로 눌러 Rhino 미리보기를 비교하세요. 후보 번호가 217 → 982 → 217로 돌아오는지, 각 안에서 14단계 <b>Pass</b>가 참인지 확인합니다. 그래프가 닫혔다면 11단계에서 껐다 켜세요.</span><span lang="en">Click <b>1 → 5 → 1</b> in the stage 11 chart and inspect each Rhino preview. Check for IDs 217 → 982 → 217 and a true <b>Pass</b> at stage 14 each time. Toggle the stage 11 chart off and on to reopen it.</span></p></li><li><div><code>10 ↺</code><h3><span lang="ko">세대 수를 더 중시한다면</span><span lang="en">What if capacity matters more?</span></h3></div><p><span lang="ko">다른 조건을 고정하고 10단계의 세대 수 가중치만 50에서 70으로 올려 보세요. <b>Top15</b>에서 후보 217과 982를 찾아 순위가 달라졌는지, 목록 밖으로 밀려났는지 비교하세요.</span><span lang="en">Hold the other inputs fixed. Raise only the stage 10 housing weight from 50 to 70. Look for IDs 217 and 982 in <b>Top15</b>. Did either change rank or fall out of the list?</span></p></li></ol>
+<details><summary><span lang="ko">내 대지에서 통로를 지정하려면</span><span lang="en">Set up a passage on your own site</span></summary>
+<p><span lang="ko">01단계의 <b>07 직접 입력</b>을 선택합니다. 수평으로 닫힌 대지 폴리라인을 <b>Site</b>에, 같은 높이의 통로 외곽 폐합 폴리라인을 <b>KeepOut</b>에 연결하세요. 예제의 통로는 X = 79~91 m, Y = −5~108 m 직사각형입니다. 실제 대지에서는 위치와 폭, 위도와 진남 방향을 그 대지에 맞춰 다시 지정하세요.</span><span lang="en">Choose <b>07 직접 입력</b> at stage 01. Reference a closed horizontal polyline in <b>Site</b> and a coplanar closed passage outline in <b>KeepOut</b>. The example rectangle spans X = 79–91 m and Y = −5–108 m. Adapt its position and width, latitude and true south to your project.</span></p></details>
+<details><summary><span lang="ko">일조와 조망 수치는 어떻게 읽나요?</span><span lang="en">How are sunlight and views measured?</span></summary>
+<p><span lang="ko">일조는 창 위치 표본에서 30분 간격으로 누적한 시간입니다. 2시간 이상인 세대 비율은 참고값이며 가중 점수에는 평균 시간을 씁니다. 조망은 표본마다 수평으로 쏜 시선 7개 중 55 m까지 막히지 않은 비율입니다. 초기 비교용으로, 법규 충족이나 경관의 질을 판정할 수 없습니다.</span><span lang="en">Sunlight accumulates in half-hour steps at sample windows. Scoring uses mean hours. The share of homes reaching two hours is shown for comparison. Views measure how many of seven horizontal rays per sample reach 55 m unobstructed. These schematic estimates cannot establish compliance or view quality.</span></p></details>
+</section>
+<footer><div><a lang="ko" href="./#corridor/1/ko">7개 대지 비교하기 ↗</a><a lang="en" href="./#corridor/1/en">Explore seven sites ↗</a><a href="https://github.com/tjwnsdhfz/grasshopper-site-ranker/blob/main/examples/checks.csv"><span lang="ko">검증표 CSV</span><span lang="en">Checks CSV</span> ↗</a></div><a href="https://github.com/tjwnsdhfz/grasshopper-site-ranker"><span lang="ko">유용했다면 GitHub에서 ☆ Star</span><span lang="en">Useful? Star on GitHub ☆</span></a></footer>
+</main>
+<script>
+function updateLanguage() {
+  const en = location.hash === '#en';
+  document.documentElement.lang = en ? 'en' : 'ko';
+  document.title = (en ? '12 buildings, 39 more homes' : '12동, 39세대 차이') + ' · Grasshopper Site Ranker';
+  document.getElementById('enLink').setAttribute('aria-current', String(en));
+  document.getElementById('koLink').setAttribute('aria-current', String(!en));
+}
+addEventListener('hashchange', updateLanguage);
+updateLanguage();
+</script>
+</body>
+</html>

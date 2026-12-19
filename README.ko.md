@@ -12,6 +12,8 @@
 
 [조망을 위해 41세대를 줄일까요?](https://colab.research.google.com/github/tjwnsdhfz/grasshopper-site-ranker/blob/main/examples/compare.ipynb) Colab에서 비정형 대지 상위 15개 안을 세대수와 조망 조건으로 거르고 [선택한 이유를 남겨 주세요](https://github.com/tjwnsdhfz/grasshopper-site-ranker/discussions/1).
 
+[같은 12동인데 왜 39세대 더 많은 안이 5위일까요?](https://tjwnsdhfz.github.io/grasshopper-site-ranker/passage.html) 중앙 통로를 비운 두 안의 배치와 일조·조망을 비교하고 Grasshopper에서 재현해 보세요.
+
 > **Irregular.gh의 내부 경계 좌표는 밀리미터입니다.** Rhino의 밀리미터 문서에서 열고 02단계에서 면적이 **12,408㎡**인지 확인하세요. 다른 단위라면 저장소를 내려받아 [rebuild_irregular.py](examples/rebuild_irregular.py)를 실행하세요. SiteRanker.gh에 내장된 여섯 대지는 모델 단위에 맞춰 변환됩니다.
 
 ## 바로 실행하기
