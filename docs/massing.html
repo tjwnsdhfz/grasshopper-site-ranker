@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9 buildings, 11 solids · Grasshopper Site Ranker</title>
+<meta name="description" content="Orbit a real Grasshopper export from a synthetic site. Pick either wing of a building to inspect both pieces in the browser.">
+<meta property="og:title" content="Why are 9 buildings exported as 11 solids?">
+<meta property="og:image" content="https://tjwnsdhfz.github.io/grasshopper-site-ranker/assets/direct-1-view.png">
+<link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}html{font:16px/1.5 system-ui,"Malgun Gothic",sans-serif;color:#17293d;background:#f5f7fa;word-break:keep-all;font-variant-numeric:tabular-nums}
+html[lang=en] [lang=ko],html[lang=ko] [lang=en],[hidden]{display:none!important}
+body{max-width:1190px;margin:auto;padding:0 4vw 32px}a{color:#114fa8;text-underline-offset:4px}a,button{font-weight:650}a:hover{text-decoration:underline}
+nav,footer,.bar,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px}nav,footer{padding:16px 0;justify-content:space-between}nav{border-bottom:1px solid #d5dfe8}
+nav a,.tools a,footer a{text-decoration:none}nav a:first-child{font-size:18px;color:#14263a;letter-spacing:-.035em}
+p,h1,h2{margin:0}p{color:#42576b}header{padding:26px 0 17px}label,.cap{font:600 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.035em;color:#38577a}
+h1{font-size:clamp(25px,3vw,40px);letter-spacing:-.048em;line-height:1.22;margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:1.88fr 1fr;gap:12px}article,aside{border-radius:14px;background:white;border:1px solid #d7e0e7;min-width:0;overflow:hidden}
+.stage{position:relative}model-viewer{display:block;width:100%;height:clamp(341px,43vw,505px);background:linear-gradient(#fbfdff,#edf2f8);--progress-bar-color:#2165aa;touch-action:pan-y}
+#fallback{display:block;width:100%;height:auto}.bar{padding:12px 15px;gap:7px}button,.pill{font:inherit;font-weight:600;color:#183554;background:white;border:1px solid #c8d7e6;border-radius:7px;padding:8px 13px;cursor:pointer;font-size:14px}
+button:hover,button:focus-visible{border-color:#185996;background:#f0f6ff}button:focus-visible,a:focus-visible{outline:3px solid #ec9c4c;outline-offset:2px}
+aside{padding:22px;display:flex;flex-direction:column;gap:14px}h2{font-size:21px;letter-spacing:-.032em}
+#blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#blocks button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;min-height:43px}
+i{background:#85a2bf;display:inline-block;width:10px;height:10px;border-radius:2px}.five i{background:#e57727}.seven i{background:#108d82}
+#blocks button[aria-pressed=true]{background:#183554;color:white;border-color:#183554}
+#output{border-top:1px solid #d8e2eb;padding-top:14px;min-height:102px}#output p{margin-top:6px}
+#status,.note{font-size:14px}#status{padding:0 16px 14px}.note{margin:15px 0 4px}footer{border-top:1px solid #d5dfe8;margin-top:20px;font-size:14px}.tools{gap:16px}
+@media(max-width:760px){body{padding:0 14px 24px}nav{font-size:14px}header{padding:18px 0 14px}.grid{grid-template-columns:1fr}article{display:flex;flex-direction:column}model-viewer{height:clamp(240px,78vw,395px)}aside{padding:16px;gap:10px}#blocks{grid-template-columns:repeat(5,1fr)}#blocks button{padding:6px 2px;gap:4px}#status{padding:0 12px 12px}.bar{padding:10px 12px}.bar button{font-size:13px;padding:7px 10px}.tools{gap:12px}#output{min-height:auto}}
+</style>
+<script type="module" crossorigin="anonymous" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+<nav><a href="https://github.com/tjwnsdhfz/grasshopper-site-ranker">Grasshopper Site Ranker</a><a lang="en" href="#ko">한국어</a><a lang="ko" href="#en">English</a></nav>
+<header>
+<div class="cap">RANK 01 &nbsp; / &nbsp; ID 0301 &nbsp; · &nbsp; <span lang="en">313 HOMES</span><span lang="ko">313세대</span></div>
+<h1 lang="en">Why did 9 buildings export as 11 solids?</h1><h1 lang="ko">건물은 9동인데 솔리드는 왜 11개일까요?</h1>
+<p lang="en">Orbit the Rhino massing and select either wing of the orange or teal building. Each pair belongs to one building.</p>
+<p lang="ko">모형을 돌려 주황색 또는 청록색 건물의 한쪽 날개를 눌러 보세요. 두 조각이 한 동으로 함께 선택됩니다.</p>
+</header>
+<main class="grid">
+<article>
+<div class="stage">
+<model-viewer id="model" src="assets/rank-1.glb" alt="Housing volumes on a synthetic site, showing two split buildings" camera-controls disable-tap shadow-intensity="0.85" shadow-softness="0.86" exposure="0.94" camera-orbit="32deg 54deg 93%" min-camera-orbit="auto 0deg 32%" max-camera-orbit="auto 89deg 180%" interaction-prompt="none" loading="eager"></model-viewer>
+<img id="fallback" hidden src="assets/direct-1-view.png" alt="Saved Rhino view / Rhino 저장 화면">
+</div>
+<div class="bar">
+<button id="iso"><span lang="en">Perspective</span><span lang="ko">사선 보기</span></button>
+<button id="plan"><span lang="en">Top view</span><span lang="ko">위에서 보기</span></button>
+<button id="reset"><span lang="en">Show all</span><span lang="ko">전체 보기</span></button>
+</div>
+<p id="status" role="status"></p>
+</article>
+<aside>
+<h2 lang="en">Pick a building</h2><h2 lang="ko">동별 구성 확인</h2>
+<div id="blocks"></div>
+<div id="output" aria-live="polite"><h2 id="key"></h2><p id="detail"></p></div>
+<p class="note" lang="en">The Rhino export assigns a building ID to each solid. Here, 05 and 07 each have two pieces. The other seven buildings have one each.</p>
+<p class="note" lang="ko">Rhino에서 내보낸 솔리드마다 동 번호가 있습니다. 05동과 07동은 각각 두 조각이고 나머지 일곱 동은 한 조각씩입니다.</p>
+</aside>
+</main>
+<p class="note" lang="en">One saved scheme on a synthetic site, converted from millimetres to metres. Colours identify buildings. The context and façade samples are omitted. <a href="shortlist.html#en">Filter the 15 ranked options</a> or <a href="./#direct/1/en">see the original Rhino view</a>.</p>
+<p class="note" lang="ko">가상 대지의 1위 배치안을 밀리미터에서 미터로 변환했습니다. 색은 동을 구분합니다. 주변동과 입면 표본은 생략했습니다. <a href="shortlist.html#ko">상위 15개 안 비교</a> · <a href="./#direct/1/ko">원래 Rhino 화면</a></p>
+<footer>
+<div class="tools">
+<a href="assets/rank-1.glb" download>↓ GLB</a>
+<a href="https://github.com/tjwnsdhfz/grasshopper-site-ranker/blob/main/examples/rank_glb.py">Python ↗</a>
+<a href="https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/download/v1.0.0/Irregular.gh">↓ Irregular.gh</a>
+<a href="https://modelviewer.dev/">&lt;model-viewer&gt;</a>
+</div>
+<a href="https://github.com/tjwnsdhfz/grasshopper-site-ranker"><span lang="en">Useful? Star the project on GitHub ☆</span><span lang="ko">유용했다면 GitHub에서 Star ☆</span></a>
+</footer>
+<script>
+const $=id=>document.getElementById(id), model=$('model');
+const pieces=[[1],[2],[3],[4],[5,6],[7],[8,9],[10],[11]], floors=[14,10,12,14,11,12,14,13,9];
+const num=n=>String(n).padStart(2,'0');
+let ko=false, current=0, ready=false, broken=false, start;
+const t=(en,kr)=>ko?kr:en;
+function show(n){
+ current=n;
+ for(const b of $('blocks').children)b.setAttribute('aria-pressed',String(Number(b.value)===n));
+ if(ready)for(const m of model.model.materials){
+  const active=!n||m.name==='Building '+num(n);
+  m.pbrMetallicRoughness.setBaseColorFactor(active?[1,1,1,1]:[0.23,0.27,0.32,1]);
+ }
+ $('key').textContent=n?t('Building '+num(n),num(n)+'동'):t('9 buildings · 11 solids','건물 9동 · 솔리드 11개');
+ const ids=n?pieces[n-1].map(num).join(' + '):'';
+ $('detail').textContent=n?t(floors[n-1]+' floors · '+(pieces[n-1].length===1?'Piece ':'Pieces ')+ids,floors[n-1]+'층 · 조각 '+ids):t('Try building 05 or 07 to see both wings together.','05동 또는 07동을 눌러 두 날개를 확인하세요.');
+}
+for(let n=1;n<=9;n++){
+ const b=document.createElement('button');
+ b.value=n;b.className=n===5?'five':n===7?'seven':'';
+ b.append(document.createElement('i'),num(n));b.onclick=()=>show(n);
+ $('blocks').append(b);
+}
+function refresh(){
+ ko=location.hash==='#ko';
+ document.documentElement.lang=ko?'ko':'en';
+ document.title=document.querySelector('h1[lang='+document.documentElement.lang+']').textContent+' · Site Ranker';
+ for(const b of $('blocks').children)b.setAttribute('aria-label',t('Building '+num(b.value),num(b.value)+'동'));
+ model.alt=t('Nine housing masses from an irregular site in Rhino','비정형 대지의 주거동 9개를 내보낸 Rhino 모형');
+ $('status').textContent=broken?t('Showing the original Rhino image. Download the GLB below to inspect the solids.','원래 Rhino 이미지입니다. 아래 GLB를 내려받아 모형을 확인하세요.'):ready?t('Drag to orbit · Scroll or pinch to zoom · Select a building','드래그로 회전 · 휠 또는 두 손가락으로 확대 · 동 선택'):t('Loading 3D…','3D 모형을 불러오는 중입니다…');
+ $('fallback').hidden=!broken;model.hidden=broken;
+ $('iso').disabled=$('plan').disabled=!ready;
+ show(current);
+}
+function fail(){if(!ready){broken=true;refresh()}}
+model.addEventListener('load',()=>{ready=true;broken=false;refresh()});
+model.addEventListener('error',fail);
+document.querySelector('script[type=module]').addEventListener('error',fail);
+setTimeout(fail,12000);
+model.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY]});
+model.addEventListener('click',e=>{
+ if(!ready||!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return;
+ const m=model.materialFromPoint(e.clientX,e.clientY);
+ if(m&&/^Building 0[1-9]$/.test(m.name))show(Number(m.name.slice(-2)));
+});
+$('iso').onclick=()=>model.cameraOrbit='32deg 54deg 93%';
+$('plan').onclick=()=>model.cameraOrbit='0deg 0deg 100%';
+$('reset').onclick=()=>{show(0);if(ready){model.cameraTarget='auto auto auto';$('iso').click()}};
+window.addEventListener('hashchange',refresh);refresh();
+</script>
+</body>
+</html>
