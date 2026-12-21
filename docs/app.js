@@ -9,7 +9,7 @@ const ko = {
   chart:'상위 15개 배치안',blue:'파란 선은 선택한 순위',
   chartNote:'Grasshopper의 실제 비교 그래프입니다. 왼쪽부터 순위, 세대수, 용적률, 건폐율, 동 수, 최고 층수, 조망, 일조 충족률, 평균 일조 시간입니다.',
   own:'내 대지로 실험하기',how:'Windows용 Rhino 8에서 SiteRanker.gh를 열고 01단계에서 07 직접 입력을 선택하세요. 수평 폐합 폴리라인 한 개를 연결하면 됩니다. 결과는 설계 초기 대안 비교용입니다.',
-  guide:'GitHub에서 시작하기 ↗',star:'☆ 유용했다면 GitHub에서 Star를 눌러 주세요',data:'예제 데이터 보기 ↗'
+  shortlist:'15개 안을 조건별로 비교 ↗',guide:'GitHub에서 시작하기 ↗',star:'☆ 유용했다면 GitHub에서 Star를 눌러 주세요',data:'예제 데이터 보기 ↗'
 };
 const labels = [...document.querySelectorAll('[data-t]')].map(el=>[el,el.textContent]);
 let key='courtyard', rank=1, lang='en', timer;
@@ -37,6 +37,7 @@ function build(){
   $('prev').setAttribute('aria-label',tr('Previous site','이전 대지'));
   $('next').setAttribute('aria-label',tr('Next site','다음 대지'));
   $('close').setAttribute('aria-label',tr('Close','닫기'));
+  $('shortlist').href='shortlist.html#'+lang;
   $('guide').href='https://github.com/tjwnsdhfz/grasshopper-site-ranker'+tr('','/blob/main/README.ko.md');
   $('sites').innerHTML=keys.map(k=>'<button data-key="'+k+'">'+icon(sites[k])+'<span>'+sites[k][lang]+'</span></button>').join('');
   $('mobileSelect').innerHTML=keys.map((k,i)=>'<option value="'+k+'">'+(i+1)+' / 7　'+sites[k][lang]+'</option>').join('');

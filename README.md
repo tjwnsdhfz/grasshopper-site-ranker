@@ -10,6 +10,8 @@
 
 [Watch all seven cases · 42 seconds](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker-demo.mp4). The animation pairs native Rhino viewport captures with the corresponding chart after each test click. Timing is set for comparison.
 
+[**Try a design brief in your browser**](https://tjwnsdhfz.github.io/grasshopper-site-ranker/shortlist.html#en) · Which of 15 layouts meet a 270-home minimum and a 55% view threshold? Move both sliders and check the original rank.
+
 [Would you trade 41 homes for a clearer view?](https://colab.research.google.com/github/tjwnsdhfz/grasshopper-site-ranker/blob/main/examples/compare.ipynb) Filter the top 15 irregular-site layouts by unit count and view score in Colab. [Share your choice](https://github.com/tjwnsdhfz/grasshopper-site-ranker/discussions/1).
 
 [Why does the scheme with 39 more homes rank fifth?](https://tjwnsdhfz.github.io/grasshopper-site-ranker/passage.html#en) Compare two 12-building layouts, then reproduce the daylight and view tradeoffs in Grasshopper.

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배치안 15개에서 조건으로 고르기 · Grasshopper Site Ranker</title>
+<meta name="description" content="비정형 가상 대지의 공동주택 배치안 15개에 세대 수와 조망 조건을 적용해 보세요. Filter 15 Grasshopper layouts by homes and open sightlines.">
+<meta property="og:title" content="270세대 이상, 조망 지표 55% 이상이면 몇 개 안이 남을까?">
+<meta property="og:description" content="두 조건을 움직여 Rhino에서 만든 공동주택 배치안을 비교하세요.">
+<meta property="og:image" content="https://tjwnsdhfz.github.io/grasshopper-site-ranker/assets/direct-5-view.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142239;--accent:#1055bf;--edge:#d7deea;--slate:#4a5e78;--wash:#edf4ff}
+[hidden],html[lang=ko] body [lang=en],html[lang=en] body [lang=ko]{display:none!important}
+body{margin:auto;padding:0 4%;max-width:1200px;background:#f4f6f9;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+a{text-decoration:none;color:var(--accent);font-weight:650}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #bb6300;outline-offset:2px}
+button,input{font:inherit;cursor:pointer;color:inherit;margin:0;accent-color:var(--accent)}
+button{border:1px solid var(--edge);background:#fff;border-radius:8px}
+button:hover{background:var(--wash);color:var(--accent)}
+nav,.brand,.lang,.line,footer,.links,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{padding:14px 0;border-bottom:1px solid var(--edge)}
+.brand{color:var(--ink);font-size:20px;letter-spacing:-.04em}
+i{display:block;width:19px;height:19px;background:linear-gradient(90deg,var(--accent) 39%,transparent 39% 61%,var(--accent) 61%);transform:skewY(-12deg)}
+.lang{gap:2px;border:1px solid var(--edge);padding:3px;background:white;border-radius:9px}
+.lang a{padding:5px 11px;font-size:13px;color:var(--slate)}
+.lang a[aria-current=true]{background:var(--ink);border-radius:6px;color:white}
+h1,h2,p,figure,dl,dd{margin:0}
+header{padding:28px 0 22px}
+.tag,small{font:600 13px/1.5 Consolas,monospace;color:var(--accent);letter-spacing:.02em}
+h1{max-width:990px;font-size:clamp(26px,3.15vw,40px);letter-spacing:-.05em;line-height:1.25;text-wrap:balance;margin:8px 0 10px}
+p,dt{color:var(--slate)}
+.grid{display:grid;grid-template-columns:1fr 1.16fr;gap:16px;align-items:start}
+section,article{background:white;border:1px solid var(--edge);border-radius:14px;padding:20px 5%;min-width:0}
+label{color:var(--slate);font-size:15px;font-weight:650}
+output{font-size:24px;color:var(--accent);font-weight:700;letter-spacing:-.03em}
+input{width:100%;height:31px;display:block}
+.actions{flex-wrap:wrap;gap:6px;margin:12px 0 20px;justify-content:start}
+.actions button{padding:9px 12px;font-size:14px;font-weight:600}
+.actions button:first-child{color:var(--accent);border-color:#bcd3fc}
+h2{font-size:22px;letter-spacing:-.035em}
+#count{border-top:1px solid var(--edge);padding-top:16px}
+#rows{max-height:230px;overflow-y:auto}
+.head,.row{display:grid;grid-template-columns:1fr .8fr 1fr 1.3fr;align-items:center;text-align:right}
+.head{font-size:13px;color:var(--slate);padding:10px}
+.row{font-size:15px;min-height:44px;width:100%;border:0;border-top:1px solid #ebeff6;padding:8px 10px;border-radius:0}
+.row:focus-visible{outline-offset:-3px}
+.row[aria-pressed=true]{background:var(--wash);box-shadow:inset 3px 0 0 var(--accent);color:var(--accent);font-weight:700}
+.head span:nth-child(-n+2),.row span:first-child{text-align:left}
+.note,#help,figcaption{font-size:13px;color:var(--slate);margin-top:10px}
+article{position:sticky;top:12px}
+#image{cursor:zoom-in}
+img{width:100%;height:auto;display:block}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 5px;border-top:1px solid var(--edge);margin-top:16px;padding-top:15px}
+dt{font-size:13px}
+dd{font-size:clamp(17px,2.1vw,23px);font-weight:650;letter-spacing:-.035em}
+#reason{font-size:14px;line-height:1.6;padding:12px;background:var(--wash);border-radius:8px;margin-top:16px}
+aside{margin:18px 0 24px;font-size:14px}
+aside p+p{margin-top:6px}
+footer,.links{flex-wrap:wrap;gap:15px}
+footer{border-top:1px solid var(--edge);padding:20px 0 36px;font-size:14px}
+.download{background:var(--accent);color:white;padding:10px 14px;border-radius:8px}
+@media(max-width:805px){
+ .grid{grid-template-columns:1fr;gap:12px}article{position:static}
+ header{padding:20px 0 14px}
+ body{font-size:15px}section,article{padding:15px 4%}
+ output{font-size:21px}h2{font-size:20px}
+ .actions button{font-size:13px;padding:9px}.actions{margin:7px 0 14px}
+ #rows{max-height:177px}#count{padding-top:12px}
+ .tag{font-size:12px}nav{padding:10px 0}
+}
+</style>
+</head>
+<body>
+<nav>
+<a class="brand" href="https://github.com/tjwnsdhfz/grasshopper-site-ranker"><i></i>Site Ranker</a>
+<div class="lang"><a id="korean" href="#ko" hreflang="ko">한국어</a><a id="english" href="#en" hreflang="en">EN</a></div>
+</nav>
+<main>
+<header>
+<div class="tag">GRASSHOPPER &nbsp; / &nbsp; <span lang="ko">비정형 가상 대지</span><span lang="en">IRREGULAR TEST SITE</span> &nbsp; 12,408 m²</div>
+<h1 id="question">270세대 이상, 조망 지표 55% 이상이면 몇 개 안이 남을까?</h1>
+<p lang="ko">768개 배치안 중 30개가 설계 조건을 통과했습니다. 그중 상위 15개에 두 기준을 더 적용해 보세요.</p>
+<p lang="en">Of 768 layouts, 30 met the example constraints. Try two additional filters on the top 15.</p>
+</header>
+<noscript>JavaScript를 켜야 필터를 쓸 수 있습니다. Enable JavaScript to use the filters.</noscript>
+<div class="grid">
+<section>
+<label for="homes" class="line"><span lang="ko">최소 세대 수</span><span lang="en">Minimum homes</span><output for="homes" id="homeLimit">270</output></label>
+<input type="range" id="homes" min="240" max="315" step="1" value="270">
+<label for="view" class="line"><span lang="ko">최소 조망 지표</span><span lang="en">Minimum open sightlines</span><output for="view" id="viewLimit">55%</output></label>
+<input type="range" id="view" min="35" max="65" step="0.1" value="55">
+<div class="actions">
+<button id="loosen"><span lang="ko">260세대 · 55%</span><span lang="en">260 homes · 55%</span></button>
+<button id="all"><span lang="ko">전체 15개</span><span lang="en">All 15</span></button>
+<button id="reset"><span lang="ko">초기화</span><span lang="en">Reset</span></button>
+</div>
+<h2 id="count" role="status"></h2>
+<div class="head" id="head"><span lang="ko">순위</span><span lang="en">Rank</span><span>ID</span><span lang="ko">세대 수</span><span lang="en">Homes</span><span lang="ko">조망</span><span lang="en">View</span></div>
+<div id="rows"></div>
+<p id="help"></p>
+</section>
+<article aria-live="polite">
+<div class="line"><h2 id="rank"></h2><small id="id"></small></div>
+<figure id="figure" hidden>
+<a id="image"><img id="model" width="1080" height="640" alt=""></a>
+<figcaption lang="ko">Rhino에서 저장한 화면입니다. 누르면 원본을 볼 수 있습니다.</figcaption>
+<figcaption lang="en">Saved Rhino view. Select the image to open it full size.</figcaption>
+</figure>
+<dl id="metrics"></dl>
+<p id="reason"></p>
+</article>
+</div>
+<aside>
+<p lang="ko">조망 지표는 세대별 표본에서 쏜 수평 시선 중 55m까지 트인 비율입니다. 일조와 조망은 초기 비교용 추정치입니다. 이 페이지는 저장한 결과를 걸러 주며 원래 순위는 그대로 유지됩니다.</p>
+<p lang="en">View measures the share of sample sightlines unobstructed over 55 m. Sunlight and view are estimates for early design. Filtering the saved results preserves the original ranks.</p>
+<p lang="ko">직접 바꾸려면 Windows용 Rhino 8에서 문서 단위를 mm로 설정하고 Grasshopper에서 Irregular.gh를 여세요. 02단계 대지 면적이 12,408㎡인지 확인한 뒤 11단계 그래프에서 순위를 클릭하세요.</p>
+<p lang="en">To switch the live model, set your document to millimetres in Rhino 8 for Windows and open Irregular.gh in Grasshopper. Check 12,408 m² at stage 02, then click a rank on the stage 11 chart.</p>
+</aside>
+<footer>
+<div class="links">
+<a class="download" href="https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/download/v1.0.0/Irregular.gh">↓ Irregular.gh</a>
+<a href="https://github.com/tjwnsdhfz/grasshopper-site-ranker/blob/main/examples/Irregular-Top15.csv">Top 15 CSV ↗</a>
+<a id="demo" href="./#direct/5/ko"><span lang="ko">7개 대지 보기</span><span lang="en">Explore seven sites</span> ↗</a>
+</div>
+<a href="https://github.com/tjwnsdhfz/grasshopper-site-ranker"><span lang="ko">유용했다면 GitHub에서 ☆ Star</span><span lang="en">Useful? Star on GitHub ☆</span></a>
+</footer>
+</main>
+<script id="snapshot" type="application/json">[{"Rank":1,"Id":301,"Units":313,"Buildings":9,"View_pct":48.06,"Mean_h":3.5623,"FAR_pct":239.237,"BCR_pct":19.842},{"Rank":2,"Id":278,"Units":249,"Buildings":8,"View_pct":62.937,"Mean_h":4.2671,"FAR_pct":188.891,"BCR_pct":17.569},{"Rank":3,"Id":676,"Units":255,"Buildings":9,"View_pct":61.176,"Mean_h":4.1078,"FAR_pct":195.313,"BCR_pct":19.968},{"Rank":4,"Id":345,"Units":256,"Buildings":9,"View_pct":55.078,"Mean_h":4.2559,"FAR_pct":192.423,"BCR_pct":18.055},{"Rank":5,"Id":85,"Units":272,"Buildings":11,"View_pct":55.41,"Mean_h":3.7371,"FAR_pct":206.314,"BCR_pct":18.985},{"Rank":6,"Id":765,"Units":242,"Buildings":8,"View_pct":59.445,"Mean_h":4.2955,"FAR_pct":186.35,"BCR_pct":16.117},{"Rank":7,"Id":59,"Units":257,"Buildings":9,"View_pct":54.53,"Mean_h":4.0214,"FAR_pct":194.065,"BCR_pct":18.876},{"Rank":8,"Id":681,"Units":288,"Buildings":10,"View_pct":42.758,"Mean_h":3.4913,"FAR_pct":219.935,"BCR_pct":18.372},{"Rank":9,"Id":584,"Units":264,"Buildings":9,"View_pct":55.032,"Mean_h":3.6742,"FAR_pct":204.808,"BCR_pct":17.849},{"Rank":10,"Id":702,"Units":265,"Buildings":10,"View_pct":51.105,"Mean_h":3.7472,"FAR_pct":201.902,"BCR_pct":22.854},{"Rank":11,"Id":587,"Units":273,"Buildings":9,"View_pct":51.282,"Mean_h":3.4524,"FAR_pct":209.784,"BCR_pct":17.668},{"Rank":12,"Id":683,"Units":294,"Buildings":8,"View_pct":39.116,"Mean_h":3.1684,"FAR_pct":224.356,"BCR_pct":17.551},{"Rank":13,"Id":191,"Units":250,"Buildings":11,"View_pct":53.771,"Mean_h":3.76,"FAR_pct":192.078,"BCR_pct":20.735},{"Rank":14,"Id":292,"Units":240,"Buildings":8,"View_pct":54.226,"Mean_h":3.9604,"FAR_pct":181.222,"BCR_pct":17.361},{"Rank":15,"Id":540,"Units":256,"Buildings":10,"View_pct":48.996,"Mean_h":3.6699,"FAR_pct":195.891,"BCR_pct":20.708}]</script>
+<script>
+const rows = JSON.parse(document.getElementById('snapshot').textContent);
+const byId = id => document.getElementById(id);
+const captured = [1,5,12];
+let en = false, selected = 5;
+const t = (ko, english) => en ? english : ko;
+const rank = r => t(r.Rank+'위', 'Rank '+r.Rank);
+function preview(item) {
+  selected = item?.Rank;
+  const hasView = captured.includes(selected);
+  byId('figure').hidden = !hasView;
+  byId('metrics').hidden = !item;
+  byId('id').textContent = item ? 'ID '+item.Id : '';
+  byId('metrics').replaceChildren();
+  const photo = byId('model');
+  if (hasView) {
+    photo.alt = rank(item)+t(' 공동주택 배치안', ' housing layout');
+    photo.src = 'assets/direct-'+selected+'-view.png';
+    byId('image').href = photo.src;
+  } else {
+    photo.removeAttribute('src');
+    byId('image').removeAttribute('href');
+    photo.alt = '';
+  }
+  if (!item) {
+    byId('rank').textContent = t('기준을 낮춰 보세요','Try a lower threshold');
+    byId('reason').textContent = t('270세대와 55%를 기준으로 시작하면 5위가 남습니다.','Reset to 270 homes and 55% to see rank 5.');
+    return;
+  }
+  byId('rank').textContent = rank(item);
+  for (const [name,value] of [
+    [t('세대 수','Homes'),item.Units], [t('조망 지표','View'),item.View_pct.toFixed(3)+'%'],
+    [t('평균 일조','Mean sun'),item.Mean_h.toFixed(2)+t('시간',' h')],
+    [t('주동 수','Buildings'),item.Buildings], [t('용적률','FAR'),item.FAR_pct.toFixed(2)+'%'],
+    [t('건폐율','Coverage'),item.BCR_pct.toFixed(2)+'%']
+  ]) {
+    const pair = document.createElement('div');
+    for (const [tag,content] of [['dt',name],['dd',value]]) {
+      const cell = document.createElement(tag);
+      cell.textContent = content;
+      pair.append(cell);
+    }
+    byId('metrics').append(pair);
+  }
+  byId('reason').textContent = hasView
+    ? t('기준 대비 세대 수 +'+(item.Units-byId('homes').value)+'세대 · 조망 +'+(item.View_pct-byId('view').value).toFixed(3)+'%p',
+        'Margin over minimum · +'+(item.Units-byId('homes').value)+' homes · +'+(item.View_pct-byId('view').value).toFixed(3)+' pp in open sightlines')
+    : t('이 안은 수치만 저장했습니다. Rhino에서 11단계 그래프의 '+rank(item)+'를 눌러 후보 '+item.Id+'번을 확인하세요.',
+        'Only metrics were saved for this layout. Select '+rank(item)+' on the stage 11 chart in Rhino to inspect candidate '+item.Id+'.');
+}
+function render() {
+  const homes = Number(byId('homes').value), view = Number(byId('view').value);
+  byId('homeLimit').textContent = homes;
+  byId('viewLimit').textContent = view+'%';
+  byId('question').textContent = t(homes+'세대 이상, 조망 지표 '+view+'% 이상이면 몇 개 안이 남을까?',
+    'How many layouts fit at least '+homes+' homes with '+view+'% or more open sightlines?');
+  const matches = rows.filter(o => o.Units >= homes && o.View_pct >= view);
+  byId('count').textContent = t('15개 중 '+matches.length+'개 통과','Matches · '+matches.length+' / 15');
+  byId('help').textContent = matches.length ? t('행을 선택해 비교하세요. 1·5·12위에는 Rhino 화면도 있습니다.',
+    'Select a row. Ranks 1, 5 and 12 include Rhino views.') : t('현재 기준에 맞는 안이 없습니다.', 'No layouts meet both thresholds.');
+  byId('head').hidden = !matches.length;
+  const list = byId('rows');
+  list.replaceChildren();
+  list.scrollTop = 0;
+  function choose(item) {
+    preview(item);
+    for (const button of list.children) button.setAttribute('aria-pressed',String(Number(button.dataset.rank)===selected));
+  }
+  for (const item of matches) {
+    const button = document.createElement('button');
+    button.className = 'row';
+    button.dataset.rank = item.Rank;
+    button.setAttribute('aria-label',rank(item)+', ID '+item.Id+', '+item.Units+t('세대, 조망 ',' homes, view ')+item.View_pct.toFixed(3)+'%');
+    for (const value of [rank(item),item.Id,item.Units,item.View_pct.toFixed(3)+'%']) {
+      const cell = document.createElement('span');
+      cell.textContent = value;
+      button.append(cell);
+    }
+    button.onclick = () => choose(item);
+    list.append(button);
+  }
+  choose(matches.find(o=>o.Rank===selected) ?? matches[0]);
+  const current = list.querySelector('[aria-pressed=true]');
+  if (current) list.scrollTop = Math.max(0, current.offsetTop - list.firstElementChild.offsetTop - list.clientHeight + current.offsetHeight);
+}
+function preset(homes,view,rank) {
+  byId('homes').value = homes;
+  byId('view').value = view;
+  selected = rank;
+  render();
+}
+function language() {
+  en = location.hash === '#en';
+  document.documentElement.lang = t('ko','en');
+  document.title = t('배치안 15개에서 조건으로 고르기','Filter 15 housing layouts')+' · Grasshopper Site Ranker';
+  byId('english').setAttribute('aria-current',String(en));
+  byId('korean').setAttribute('aria-current',String(!en));
+  byId('demo').href = './#direct/5/'+document.documentElement.lang;
+  render();
+}
+byId('loosen').onclick = () => preset(260,55,5);
+byId('reset').onclick = () => preset(270,55,5);
+byId('all').onclick = () => preset(240,35,1);
+byId('homes').oninput = byId('view').oninput = render;
+addEventListener('hashchange',language);
+language();
+</script>
+</body>
+</html>

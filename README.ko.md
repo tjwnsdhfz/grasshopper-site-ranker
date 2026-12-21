@@ -10,6 +10,8 @@
 
 [7가지 대지의 전환 영상 · 42초](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker-demo.mp4)는 각 선택 직후 Rhino 뷰포트와 순위 그래프를 캡처해 비교하기 좋은 간격으로 편집했습니다.
 
+[**270세대 이상, 조망 지표 55% 이상이면 몇 개 안이 남을까요?**](https://tjwnsdhfz.github.io/grasshopper-site-ranker/shortlist.html) 비정형 대지 상위 15개 안에 두 조건을 적용해 보세요. 휴대폰에서도 바로 열립니다.
+
 [조망을 위해 41세대를 줄일까요?](https://colab.research.google.com/github/tjwnsdhfz/grasshopper-site-ranker/blob/main/examples/compare.ipynb) Colab에서 비정형 대지 상위 15개 안을 세대수와 조망 조건으로 거르고 [선택한 이유를 남겨 주세요](https://github.com/tjwnsdhfz/grasshopper-site-ranker/discussions/1).
 
 [같은 12동인데 왜 39세대 더 많은 안이 5위일까요?](https://tjwnsdhfz.github.io/grasshopper-site-ranker/passage.html) 중앙 통로를 비운 두 안의 배치와 일조·조망을 비교하고 Grasshopper에서 재현해 보세요.
