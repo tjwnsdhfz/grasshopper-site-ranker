@@ -6,6 +6,10 @@ license: MIT
 
 # Grasshopper Site Ranker
 
+## Fixed-unit daylight repair
+
+After selecting a base rank, use **11B → Auto** or pass `settings=dict(autoLight=True, radius=24, passes=3)` to the builder. Radius is metres per move, not a total displacement limit. Compare the Base and Preview rows of Repair → Metrics. Preserve all units and check stage 14 before export. A selected block can move with up to two nearby blocks. Report unchanged results honestly. This bounded grid search does not guarantee an optimum. Rank and Top15 remain the original alternatives. The current geometry and unit samples follow Preview. Export includes Daylight.csv with both scores.
+
 ## Identify the study
 
 Use Rhino 8 for Windows with Grasshopper and IronPython 2.7 on Rhino's UI thread. This skill contains the complete builder under `scripts/src`. Keep the whole directory together. Never open an untrusted definition or bypass a trust prompt. Start from the user's intended model and preserve existing tabs and unsaved work. The tool opens a new Grasshopper document.

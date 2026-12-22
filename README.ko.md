@@ -4,6 +4,13 @@
 
 [Grasshopper 파일 받기](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/SiteRanker.gh) · [비정형 대지 예제](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/Irregular.gh) · [스킬 ZIP](https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/latest/download/grasshopper-site-ranker.zip) · [English](README.md)
 
+### 11B · 세대수를 유지한 일조 개선
+
+순위 그래프에서 안을 고르고 **11B → Auto**를 켜세요. 일조 기준 미달 동과 인접 동 최대 두 개를 함께 옮긴 후 전체 창을 다시 계산합니다. **Radius**는 회당 반경(m), **Passes**는 최대 채택 횟수입니다. 끄면 원안으로 돌아갑니다.
+
+기존 대지·제외 영역·이격 조건을 통과한 격자 위치만 사용합니다. 층수와 세대수를 유지하고 새 미달 세대, 기존 미달 세대의 일조 악화, 평균 일조 감소를 허용하지 않습니다. 조망은 재계산하며 감소할 수 있습니다. 11은 원순위, 12–15는 현재 결과입니다. 14의 검산 후 내보내면 `Daylight.csv`에서 원안과 조정안을 비교할 수 있습니다. **UNCHANGED**는 제한된 탐색에서 채택한 이동이 없다는 뜻입니다. 법정 일조는 별도로 검토하세요.
+
+
 [**브라우저에서 7개 대지 비교하기**](https://tjwnsdhfz.github.io/grasshopper-site-ranker/#courtyard/1/ko) · Rhino 없이 대지별로 실제 계산한 1·5·12위 화면을 비교할 수 있습니다.
 
 [**3D 모형을 돌려 보세요**](https://tjwnsdhfz.github.io/grasshopper-site-ranker/massing.html#ko) · 비정형 대지 1위 안은 9개 동이 11개 솔리드로 나뉩니다. 주황색 건물의 한쪽을 눌러 같은 동에 속한 두 조각을 확인하세요. [이 예제용 변환 코드](examples/rank_glb.py)

@@ -39,7 +39,12 @@ def read_selection():
             or len(units) - 1 != int(row[2])
             or any(int(r.split(',')[0]) != key for r in units[1:])):
         raise ValueError('Inconsistent model, unit samples or ranking. Recompute first.')
-    return dict(rank=int(row[0]), case_id=key, ranking=ranks, units=units,
+    repair = []
+    if any(o.NickName == 'Repair' and hasattr(o, 'Params') for o in doc.Objects):
+        repair = outgoing('Repair', 'Metrics')
+        if len(repair) != 3 or int(repair[2].split(',')[1]) != len(units)-1:
+            raise ValueError('Recompute stage 11B before exporting.')
+    return dict(comparison=repair, rank=int(row[0]), case_id=key, ranking=ranks, units=units,
                 masses=pieces, building_ids=ids, levels=levels)
 
 
@@ -80,7 +85,11 @@ def export_selected(parent):
             check.Dispose()
     finally:
         model.Dispose()
-    for name, key in [('Top15.csv', 'ranking'), ('Units.csv', 'units')]:
+    tables = [('Top15.csv', 'ranking'), ('Units.csv', 'units')]
+    if result['comparison']:
+        tables.append(('Daylight.csv', 'comparison'))
+        meta['ranking_scope'] = 'Top15 is the original ranking. Units and Massing describe Preview in Daylight.csv.'
+    for name, key in tables:
         with codecs.open(os.path.join(folder, name), 'w', 'utf-8-sig') as handle:
             handle.write(u'\r\n'.join(result[key]) + u'\r\n')
     with codecs.open(os.path.join(folder, 'Selection.json'), 'w', 'utf8') as handle:
