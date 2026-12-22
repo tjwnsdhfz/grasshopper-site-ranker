@@ -14,7 +14,16 @@ This study excludes terrain and surrounding building heights. The downloadable [
 
 Pick a rank and switch on **11B → Auto**. The solver moves an underlit building with up to two neighbours and recalculates every window. **Radius** sets metres per step and **Passes** limits accepted steps. Switch off to restore the ranked baseline.
 
-The search reuses valid grid positions and checks spacing. It preserves floors and units, rejects new failures and worsening of deficient windows, and requires nondecreasing mean sunlight. Views are remeasured and can decrease. Stage 11 retains the baseline ranking. Stages 12–15 show the preview. Check stage 14 and export `Daylight.csv` for both rows. **UNCHANGED** means no move was accepted in this bounded search. Check statutory daylight separately.
+To protect views as well, switch on **View limit** and set **Max loss %p**, the largest drop in the open-view estimate you accept, in percentage points. The drop is measured against the ranked baseline, across all steps. The limit is off by default, which leaves views unrestricted. [Results](examples/Irregular-ViewLimit.csv) for the 313-home irregular example:
+
+| Setting | Homes below 2 h | Mean sunlight (h) | Open view (change, pp) |
+| --- | ---: | ---: | ---: |
+| Ranked baseline | 63 | 3.56 | 48.06% |
+| Limit 0 | 35 | 3.68 | 48.61% (+0.55) |
+| Limit 1 | 31 | 3.75 | 47.51% (-0.55) |
+| No limit | 29 | 3.69 | 46.55% (-1.51) |
+
+The search reuses valid grid positions and checks spacing. It preserves floors and units, rejects new failures and worsening of deficient windows, and requires nondecreasing mean sunlight. Views are remeasured and can decrease, but no further than the limit when it is on. Stage 11 retains the baseline ranking. Stages 12–15 show the preview. Check stage 14 and export `Daylight.csv` for both rows. **UNCHANGED** means no move was accepted in this bounded search. Check statutory daylight separately.
 
 
 [**Try seven sites in your browser**](https://tjwnsdhfz.github.io/grasshopper-site-ranker/#courtyard/1/en) · Compare three recorded ranks per site without Rhino.

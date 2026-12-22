@@ -8,7 +8,7 @@ license: MIT
 
 ## Fixed-unit daylight repair
 
-After selecting a base rank, use **11B → Auto** or pass `settings=dict(autoLight=True, radius=24, passes=3)` to the builder. Radius is metres per move, not a total displacement limit. Compare the Base and Preview rows of Repair → Metrics. Preserve all units and check stage 14 before export. A selected block can move with up to two nearby blocks. Report unchanged results honestly. This bounded grid search does not guarantee an optimum. Rank and Top15 remain the original alternatives. The current geometry and unit samples follow Preview. Export includes Daylight.csv with both scores.
+After selecting a base rank, use **11B → Auto** or pass `settings=dict(autoLight=True, radius=24, passes=3)` to the builder. Radius is metres per move, not a total displacement limit. When views matter, add `limitView=True, viewLoss=1.0` (0–20 percentage points): moves that take mean view openness further below the original rank are rejected, cumulatively over all passes. Without it views may fall. Report the setting with the result. Compare the Base and Preview rows of Repair → Metrics. Preserve all units and check stage 14 before export. A selected block can move with up to two nearby blocks. Report unchanged results honestly. This bounded grid search does not guarantee an optimum. Rank and Top15 remain the original alternatives. The current geometry and unit samples follow Preview. Export includes Daylight.csv with both scores and the repair settings in Selection.json.
 
 ## Identify the study
 

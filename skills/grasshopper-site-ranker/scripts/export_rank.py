@@ -40,11 +40,18 @@ def read_selection():
             or any(int(r.split(',')[0]) != key for r in units[1:])):
         raise ValueError('Inconsistent model, unit samples or ranking. Recompute first.')
     repair = []
-    if any(o.NickName == 'Repair' and hasattr(o, 'Params') for o in doc.Objects):
+    options = {}
+    stage = [o for o in doc.Objects if o.NickName == 'Repair' and hasattr(o, 'Params')]
+    if stage:
         repair = outgoing('Repair', 'Metrics')
+        # Definitions saved before the view limit existed simply omit those two keys.
+        for param in stage[0].Params.Input:
+            if param.NickName in ('Apply', 'Radius', 'Passes', 'LimitView', 'MaxLoss'):
+                options.update((param.NickName, o.Value) for o in param.VolatileData.AllData(True)
+                               if o is not None)
         if len(repair) != 3 or int(repair[2].split(',')[1]) != len(units)-1:
             raise ValueError('Recompute stage 11B before exporting.')
-    return dict(comparison=repair, rank=int(row[0]), case_id=key, ranking=ranks, units=units,
+    return dict(comparison=repair, options=options, rank=int(row[0]), case_id=key, ranking=ranks, units=units,
                 masses=pieces, building_ids=ids, levels=levels)
 
 
@@ -88,6 +95,7 @@ def export_selected(parent):
     tables = [('Top15.csv', 'ranking'), ('Units.csv', 'units')]
     if result['comparison']:
         tables.append(('Daylight.csv', 'comparison'))
+        meta['daylight_repair'] = result['options']
         meta['ranking_scope'] = 'Top15 is the original ranking. Units and Massing describe Preview in Daylight.csv.'
     for name, key in tables:
         with codecs.open(os.path.join(folder, name), 'w', 'utf-8-sig') as handle:

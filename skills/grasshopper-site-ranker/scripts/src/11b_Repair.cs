@@ -17,6 +17,10 @@ var h=original;
 var watch=System.Diagnostics.Stopwatch.StartNew();
 Func<double[],int> count=a=>a.Count(t=>t<Target);
 Func<double[],double> deficit=a=>a.Sum(t=>Math.Max(0,Target-t));
+// The limit is cumulative: every accepted step is compared with the original rank.
+double v0=open(Layout);
+double floor=LimitView?v0-Math.Max(0,MaxLoss):double.NegativeInfinity;
+int held=0;
 if(Apply && count(h)>0 && !Empty(Slots)){
  var bank=Slots.Select(s=>Parts(s)).ToArray();
  for(int round=0;round<Passes && count(h)>0;round++){
@@ -75,6 +79,7 @@ if(Apply && count(h)>0 && !Empty(Slots)){
       if(deficit(next)>=deficit(h))goto NextTrial;
       if(count(next)>count(best) || (count(next)==count(best) && (deficit(next)>deficit(best) ||
         (deficit(next)==deficit(best) && (next.Sum()<best.Sum() || (next.Sum()==best.Sum() && distance>=travel))))))goto NextTrial;
+      if(LimitView && open(text)<floor-1e-9){held++;goto NextTrial;}
       winner=text;best=next;travel=distance;
        move=string.Join(" / ",moves.Select(m=>F("B{0} ({1:0.##}, {2:0.##})",m[0],m[1],m[2])));
        NextTrial:
@@ -92,8 +97,9 @@ if(Apply && count(h)>0 && !Empty(Slots)){
   current=winner;h=best;p=Parts(current);log.Add(move);
  }
 }
-double v0=open(Layout),v1=current==Layout?v0:open(current);
+double v1=current==Layout?v0:open(current);
 string status=!Apply?"OFF":log.Count==0?"UNCHANGED":string.Join("\n",log);
+if(Apply&&LimitView)status=F("View limit  >= {0:0.00}%   /   {1} held back\n",floor,held)+status;
 Result=current;
 Metrics=new string[]{"Stage,Units,Below,Mean_h,View_pct,Deficit_h",F("Base,{0},{1},{2},{3},{4}",original.Length,count(original),original.Average(),v0,deficit(original)),F("Preview,{0},{1},{2},{3},{4}",h.Length,count(h),h.Average(),v1,deficit(h))};
 Summary=F("{0} units  /  {1} trials  /  {2} ms\nBelow {3} h   {4} → {5}\nMean   {6:0.000} → {7:0.000} h\nView   {8:0.00} → {9:0.00}%\n{10}",h.Length,tested,watch.ElapsedMilliseconds,Target,count(original),count(h),original.Average(),h.Average(),v0,v1,status);
