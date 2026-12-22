@@ -6,6 +6,12 @@
 
 ### 11B · Improve daylight at a fixed unit count
 
+![Rhino and Grasshopper recording of Auto moving buildings and restoring the baseline at 77 homes](assets/daylight-11b.gif)
+
+**77 homes, 6 buildings.** In the former Gyeongju Station study (rank 3, GJ2065), four homes received less than two hours of simulated winter-solstice sunlight. After repositioning four buildings, all 77 reached the threshold. Mean sunlight rose from 6.21 to 6.98 hours. The recording shows Auto on, off and on again.
+
+This study excludes terrain and surrounding building heights. The downloadable [irregular example](examples/Irregular-Daylight.csv) is a separate test: failures dropped from 63 to 29 at 313 homes, while the open-view estimate fell from 48.06% to 46.55%.
+
 Pick a rank and switch on **11B → Auto**. The solver moves an underlit building with up to two neighbours and recalculates every window. **Radius** sets metres per step and **Passes** limits accepted steps. Switch off to restore the ranked baseline.
 
 The search reuses valid grid positions and checks spacing. It preserves floors and units, rejects new failures and worsening of deficient windows, and requires nondecreasing mean sunlight. Views are remeasured and can decrease. Stage 11 retains the baseline ranking. Stages 12–15 show the preview. Check stage 14 and export `Daylight.csv` for both rows. **UNCHANGED** means no move was accepted in this bounded search. Check statutory daylight separately.
