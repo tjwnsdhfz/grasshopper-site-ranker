@@ -72,6 +72,19 @@ footer{border-top:1px solid var(--edge);padding:20px 0 36px;font-size:14px}
  #rows{max-height:177px}#count{padding-top:12px}
  .tag{font-size:12px}nav{padding:10px 0}
 }
+.export{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.export button,#pin{padding:8px 11px;font-size:14px;font-weight:600;color:var(--accent)}
+button:disabled{opacity:.48;cursor:default}
+#pin[aria-pressed=true]{background:var(--ink);color:white}
+#compare{margin-top:16px;padding-top:12px;border-top:1px solid var(--edge);font-size:14px}
+#compare table{border-collapse:collapse;width:100%;margin-top:6px;font-size:clamp(12px,1.7vw,15px)}
+#compare td,#compare th{padding:6px 2px;text-align:right;border-bottom:1px solid var(--edge)}
+#compare th:first-child{text-align:left}
+#compare td:last-child{color:var(--accent);font-weight:650}
+#demoLink{display:block;margin-top:12px;font-size:14px}
+#copyStatus{font-size:13px}
+#metrics>div{min-width:0}
+@media(max-width:400px){dl{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -102,6 +115,10 @@ footer{border-top:1px solid var(--edge);padding:20px 0 36px;font-size:14px}
 <div class="head" id="head"><span lang="ko">순위</span><span lang="en">Rank</span><span>ID</span><span lang="ko">세대 수</span><span lang="en">Homes</span><span lang="ko">조망</span><span lang="en">View</span></div>
 <div id="rows"></div>
 <p id="help"></p>
+<div class="export"><button id="copy"><span lang="ko">비교 링크 복사</span><span lang="en">Copy comparison link</span></button>
+<button id="csv"><span lang="ko">결과 CSV 저장</span><span lang="en">Save filtered CSV</span></button></div>
+<p id="copyStatus" role="status"></p>
+<a id="demoLink" hidden></a>
 </section>
 <article aria-live="polite">
 <div class="line"><h2 id="rank"></h2><small id="id"></small></div>
@@ -111,6 +128,8 @@ footer{border-top:1px solid var(--edge);padding:20px 0 36px;font-size:14px}
 <figcaption lang="en">Saved Rhino view. Select the image to open it full size.</figcaption>
 </figure>
 <dl id="metrics"></dl>
+<div class="export"><button id="pin"></button></div>
+<div id="compare" hidden></div>
 <p id="reason"></p>
 </article>
 </div>
@@ -124,17 +143,17 @@ footer{border-top:1px solid var(--edge);padding:20px 0 36px;font-size:14px}
 <div class="links">
 <a class="download" href="https://github.com/tjwnsdhfz/grasshopper-site-ranker/releases/download/v1.0.0/Irregular.gh">↓ Irregular.gh</a>
 <a href="https://github.com/tjwnsdhfz/grasshopper-site-ranker/blob/main/examples/Irregular-Top15.csv">Top 15 CSV ↗</a>
-<a id="demo" href="./#direct/5/ko"><span lang="ko">7개 대지 보기</span><span lang="en">Explore seven sites</span> ↗</a>
+<a id="demo" href="./#direct/1/ko"><span lang="ko">7개 대지 보기</span><span lang="en">Explore seven sites</span> ↗</a>
 </div>
 <a href="https://github.com/tjwnsdhfz/grasshopper-site-ranker"><span lang="ko">유용했다면 GitHub에서 ☆ Star</span><span lang="en">Useful? Star on GitHub ☆</span></a>
 </footer>
 </main>
-<script id="snapshot" type="application/json">[{"Rank":1,"Id":301,"Units":313,"Buildings":9,"View_pct":48.06,"Mean_h":3.5623,"FAR_pct":239.237,"BCR_pct":19.842},{"Rank":2,"Id":278,"Units":249,"Buildings":8,"View_pct":62.937,"Mean_h":4.2671,"FAR_pct":188.891,"BCR_pct":17.569},{"Rank":3,"Id":676,"Units":255,"Buildings":9,"View_pct":61.176,"Mean_h":4.1078,"FAR_pct":195.313,"BCR_pct":19.968},{"Rank":4,"Id":345,"Units":256,"Buildings":9,"View_pct":55.078,"Mean_h":4.2559,"FAR_pct":192.423,"BCR_pct":18.055},{"Rank":5,"Id":85,"Units":272,"Buildings":11,"View_pct":55.41,"Mean_h":3.7371,"FAR_pct":206.314,"BCR_pct":18.985},{"Rank":6,"Id":765,"Units":242,"Buildings":8,"View_pct":59.445,"Mean_h":4.2955,"FAR_pct":186.35,"BCR_pct":16.117},{"Rank":7,"Id":59,"Units":257,"Buildings":9,"View_pct":54.53,"Mean_h":4.0214,"FAR_pct":194.065,"BCR_pct":18.876},{"Rank":8,"Id":681,"Units":288,"Buildings":10,"View_pct":42.758,"Mean_h":3.4913,"FAR_pct":219.935,"BCR_pct":18.372},{"Rank":9,"Id":584,"Units":264,"Buildings":9,"View_pct":55.032,"Mean_h":3.6742,"FAR_pct":204.808,"BCR_pct":17.849},{"Rank":10,"Id":702,"Units":265,"Buildings":10,"View_pct":51.105,"Mean_h":3.7472,"FAR_pct":201.902,"BCR_pct":22.854},{"Rank":11,"Id":587,"Units":273,"Buildings":9,"View_pct":51.282,"Mean_h":3.4524,"FAR_pct":209.784,"BCR_pct":17.668},{"Rank":12,"Id":683,"Units":294,"Buildings":8,"View_pct":39.116,"Mean_h":3.1684,"FAR_pct":224.356,"BCR_pct":17.551},{"Rank":13,"Id":191,"Units":250,"Buildings":11,"View_pct":53.771,"Mean_h":3.76,"FAR_pct":192.078,"BCR_pct":20.735},{"Rank":14,"Id":292,"Units":240,"Buildings":8,"View_pct":54.226,"Mean_h":3.9604,"FAR_pct":181.222,"BCR_pct":17.361},{"Rank":15,"Id":540,"Units":256,"Buildings":10,"View_pct":48.996,"Mean_h":3.6699,"FAR_pct":195.891,"BCR_pct":20.708}]</script>
+<script id="snapshot" type="application/json">[{"Rank":1,"Id":301,"Units":313,"Buildings":9,"Floors":14,"GFA_m2":29684.55,"FAR_pct":239.237,"BCR_pct":19.842,"Mean_h":3.5623,"Lit_pct":79.872,"Below":63,"View_pct":48.06},{"Rank":2,"Id":278,"Units":249,"Buildings":8,"Floors":13,"GFA_m2":23437.63,"FAR_pct":188.891,"BCR_pct":17.569,"Mean_h":4.2671,"Lit_pct":84.739,"Below":38,"View_pct":62.937},{"Rank":3,"Id":676,"Units":255,"Buildings":9,"Floors":14,"GFA_m2":24234.49,"FAR_pct":195.313,"BCR_pct":19.968,"Mean_h":4.1078,"Lit_pct":80,"Below":51,"View_pct":61.176},{"Rank":4,"Id":345,"Units":256,"Buildings":9,"Floors":14,"GFA_m2":23875.84,"FAR_pct":192.423,"BCR_pct":18.055,"Mean_h":4.2559,"Lit_pct":94.141,"Below":15,"View_pct":55.078},{"Rank":5,"Id":85,"Units":272,"Buildings":11,"Floors":14,"GFA_m2":25599.46,"FAR_pct":206.314,"BCR_pct":18.985,"Mean_h":3.7371,"Lit_pct":72.794,"Below":74,"View_pct":55.41},{"Rank":6,"Id":765,"Units":242,"Buildings":8,"Floors":14,"GFA_m2":23122.34,"FAR_pct":186.35,"BCR_pct":16.117,"Mean_h":4.2955,"Lit_pct":94.215,"Below":14,"View_pct":59.445},{"Rank":7,"Id":59,"Units":257,"Buildings":9,"Floors":14,"GFA_m2":24079.6,"FAR_pct":194.065,"BCR_pct":18.876,"Mean_h":4.0214,"Lit_pct":88.327,"Below":30,"View_pct":54.53},{"Rank":8,"Id":681,"Units":288,"Buildings":10,"Floors":14,"GFA_m2":27289.55,"FAR_pct":219.935,"BCR_pct":18.372,"Mean_h":3.4913,"Lit_pct":73.958,"Below":75,"View_pct":42.758},{"Rank":9,"Id":584,"Units":264,"Buildings":9,"Floors":14,"GFA_m2":25412.6,"FAR_pct":204.808,"BCR_pct":17.849,"Mean_h":3.6742,"Lit_pct":88.258,"Below":31,"View_pct":55.032},{"Rank":10,"Id":702,"Units":265,"Buildings":10,"Floors":14,"GFA_m2":25051.94,"FAR_pct":201.902,"BCR_pct":22.854,"Mean_h":3.7472,"Lit_pct":92.453,"Below":20,"View_pct":51.105},{"Rank":11,"Id":587,"Units":273,"Buildings":9,"Floors":14,"GFA_m2":26029.98,"FAR_pct":209.784,"BCR_pct":17.668,"Mean_h":3.4524,"Lit_pct":86.081,"Below":38,"View_pct":51.282},{"Rank":12,"Id":683,"Units":294,"Buildings":8,"Floors":14,"GFA_m2":27838.15,"FAR_pct":224.356,"BCR_pct":17.551,"Mean_h":3.1684,"Lit_pct":68.027,"Below":94,"View_pct":39.116},{"Rank":13,"Id":191,"Units":250,"Buildings":11,"Floors":13,"GFA_m2":23833.08,"FAR_pct":192.078,"BCR_pct":20.735,"Mean_h":3.76,"Lit_pct":80.4,"Below":49,"View_pct":53.771},{"Rank":14,"Id":292,"Units":240,"Buildings":8,"Floors":13,"GFA_m2":22486.08,"FAR_pct":181.222,"BCR_pct":17.361,"Mean_h":3.9604,"Lit_pct":84.167,"Below":38,"View_pct":54.226},{"Rank":15,"Id":540,"Units":256,"Buildings":10,"Floors":13,"GFA_m2":24306.17,"FAR_pct":195.891,"BCR_pct":20.708,"Mean_h":3.6699,"Lit_pct":74.609,"Below":65,"View_pct":48.996}]</script>
 <script>
 const rows = JSON.parse(document.getElementById('snapshot').textContent);
 const byId = id => document.getElementById(id);
 const captured = [1,5,12];
-let en = false, selected = 5;
+let en = false, selected = 5, baseline, filtered = [];
 const t = (ko, english) => en ? english : ko;
 const rank = r => t(r.Rank+'위', 'Rank '+r.Rank);
 function preview(item) {
@@ -180,6 +199,81 @@ function preview(item) {
     : t('이 안은 수치만 저장했습니다. Rhino에서 11단계 그래프의 '+rank(item)+'를 눌러 후보 '+item.Id+'번을 확인하세요.',
         'Only metrics were saved for this layout. Select '+rank(item)+' on the stage 11 chart in Rhino to inspect candidate '+item.Id+'.');
 }
+function syncState() {
+  const q = new URLSearchParams({homes:byId('homes').value,view:byId('view').value});
+  if (selected) q.set('rank',selected);
+  if (baseline) q.set('pin',baseline.Rank);
+  const path = '?'+q.toString()+'#';
+  if(location.search !== '?'+q.toString()) {
+    try { history.replaceState(null,'',path+t('ko','en')); } catch { /* Some browsers limit frequent URL updates during drag. */ }
+  }
+  byId('english').href=path+'en';
+  byId('korean').href=path+'ko';
+  byId('copyStatus').textContent='';
+  byId('demo').href='./#direct/'+(captured.includes(selected)?selected:1)+'/'+t('ko','en');
+  byId('demo').textContent=captured.includes(selected)
+    ? t('7개 대지 보기 · '+selected+'위 ↗','Explore seven sites · rank '+selected+' ↗')
+    : t('7개 대지 보기 · 1위부터 ↗','Explore seven sites · start at rank 1 ↗');
+  const link=byId('demoLink');
+  link.hidden=selected!==1;
+  link.href='massing.html#'+t('ko','en');
+  link.textContent=t('1위 9개 동을 3D로 둘러보기 ↗','Explore all 9 buildings of rank 1 in 3D ↗');
+}
+function comparison(item) {
+  const pin=byId('pin'), panel=byId('compare');
+  pin.disabled=!item&&!baseline;
+  pin.setAttribute('aria-pressed',String(!!baseline));
+  pin.textContent=baseline?t(rank(baseline)+' 고정 해제','Unpin '+rank(baseline)):t('이 안을 기준으로 고정','Pin as baseline');
+  panel.replaceChildren();
+  panel.hidden=!baseline;
+  if(!baseline)return;
+  const intro=document.createElement('p');
+  intro.textContent=t('기준안 ','Baseline · ')+rank(baseline)+' / ID '+baseline.Id+
+    (filtered.includes(baseline)?'':t(' · 현재 조건 밖',' · outside filters'));
+  panel.append(intro);
+  if(!item||item===baseline){
+    panel.append(t('다른 안을 선택하면 기준안과의 차이를 볼 수 있습니다.','Select another layout to see the differences.'));
+    return;
+  }
+  const table=document.createElement('table');
+  function line(values,head=false) {
+    const tr=table.insertRow();
+    values.forEach((v,i)=>{
+      const c=document.createElement(head||i===0?'th':'td');
+      if(head||i===0)c.scope=head?'col':'row';
+      c.textContent=v;
+      tr.append(c);
+    });
+  }
+  line([t('지표','Measure'),rank(baseline),rank(item),t('차이','Change')],true);
+  for(const [key,label,dec,unit] of [
+    ['Units',t('세대 수','Homes'),0,''],['Buildings',t('동 수','Buildings'),0,''],
+    ['View_pct',t('조망','View'),3,'%'],['Mean_h',t('일조','Sun'),4,'h'],
+    ['FAR_pct',t('용적률','FAR'),3,'%'],['BCR_pct',t('건폐율','Coverage'),3,'%']]){
+    const a=baseline[key],b=item[key],diff=Number((b-a).toFixed(dec));
+    line([label,a.toFixed(dec)+unit,b.toFixed(dec)+unit,(diff>0?'+':'')+diff.toFixed(dec)+(unit==='%'?t('%p',' pp'):unit)]);
+  }
+  panel.append(table);
+  panel.append(t('차이는 선택안에서 기준안을 뺀 값입니다.','Change is the selected layout minus the baseline.'));
+}
+byId('pin').onclick=()=>{
+  baseline=baseline?undefined:rows.find(o=>o.Rank===selected);
+  render();
+};
+byId('csv').onclick=()=>{
+  if(!filtered.length)return;
+  const keys=Object.keys(rows[0]);
+  const data=[keys,...filtered.map(row=>keys.map(k=>row[k]))].map(row=>row.join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([data+'\r\n'],{type:'text/csv;charset=utf-8'}));
+  a.download='SiteRanker-'+byId('homes').value+'homes-'+byId('view').value+'view.csv';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+byId('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(byId(en?'english':'korean').href);byId('copyStatus').textContent=t('링크를 복사했습니다.','Link copied.')}
+  catch{window.prompt(t('비교 링크 복사','Copy comparison link'),byId(en?'english':'korean').href)}
+};
 function render() {
   const homes = Number(byId('homes').value), view = Number(byId('view').value);
   byId('homeLimit').textContent = homes;
@@ -187,6 +281,8 @@ function render() {
   byId('question').textContent = t(homes+'세대 이상, 조망 지표 '+view+'% 이상이면 몇 개 안이 남을까?',
     'How many layouts fit at least '+homes+' homes with '+view+'% or more open sightlines?');
   const matches = rows.filter(o => o.Units >= homes && o.View_pct >= view);
+  filtered=matches;
+  byId('csv').disabled=!matches.length;
   byId('count').textContent = t('15개 중 '+matches.length+'개 통과','Matches · '+matches.length+' / 15');
   byId('help').textContent = matches.length ? t('행을 선택해 비교하세요. 1·5·12위에는 Rhino 화면도 있습니다.',
     'Select a row. Ranks 1, 5 and 12 include Rhino views.') : t('현재 기준에 맞는 안이 없습니다.', 'No layouts meet both thresholds.');
@@ -196,6 +292,8 @@ function render() {
   list.scrollTop = 0;
   function choose(item) {
     preview(item);
+    comparison(item);
+    syncState();
     for (const button of list.children) button.setAttribute('aria-pressed',String(Number(button.dataset.rank)===selected));
   }
   for (const item of matches) {
@@ -227,13 +325,20 @@ function language() {
   document.title = t('배치안 15개에서 조건으로 고르기','Filter 15 housing layouts')+' · Grasshopper Site Ranker';
   byId('english').setAttribute('aria-current',String(en));
   byId('korean').setAttribute('aria-current',String(!en));
-  byId('demo').href = './#direct/5/'+document.documentElement.lang;
+  const q=new URLSearchParams(location.search);
+  for(const [key,initial] of [['homes',270],['view',55]]){
+    const v=q.get(key), el=byId(key);
+    el.value=v && Number(v)>=Number(el.min) && Number(v)<=Number(el.max)?Number(v):initial;
+  }
+  selected=Number(q.get('rank'))||5;
+  baseline=rows.find(o=>o.Rank===Number(q.get('pin')));
   render();
 }
 byId('loosen').onclick = () => preset(260,55,5);
-byId('reset').onclick = () => preset(270,55,5);
+byId('reset').onclick = () => {baseline=undefined;preset(270,55,5)};
 byId('all').onclick = () => preset(240,35,1);
 byId('homes').oninput = byId('view').oninput = render;
+byId('homes').onchange = byId('view').onchange = syncState;
 addEventListener('hashchange',language);
 language();
 </script>

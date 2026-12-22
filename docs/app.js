@@ -37,7 +37,6 @@ function build(){
   $('prev').setAttribute('aria-label',tr('Previous site','이전 대지'));
   $('next').setAttribute('aria-label',tr('Next site','다음 대지'));
   $('close').setAttribute('aria-label',tr('Close','닫기'));
-  $('shortlist').href='shortlist.html#'+lang;
   $('guide').href='https://github.com/tjwnsdhfz/grasshopper-site-ranker'+tr('','/blob/main/README.ko.md');
   $('sites').innerHTML=keys.map(k=>'<button data-key="'+k+'">'+icon(sites[k])+'<span>'+sites[k][lang]+'</span></button>').join('');
   $('mobileSelect').innerHTML=keys.map((k,i)=>'<option value="'+k+'">'+(i+1)+' / 7　'+sites[k][lang]+'</option>').join('');
@@ -47,6 +46,12 @@ function build(){
 function draw(){
   const site=sites[key], row=site.ranks[rank], diff=row.units-site.ranks[1].units;
   const name=site[lang];
+  const direct=key==='direct';
+  $('shortlist').href='shortlist.html'+(direct?'?homes=240&view=35&rank='+rank:'')+'#'+lang;
+  $('shortlist').textContent=tr('Filter 15 irregular-site layouts ↗','비정형 대지 15개 안 비교 ↗');
+  $('inspect').hidden=!(direct&&rank===1);
+  $('inspect').href='massing.html#'+lang;
+  $('inspect').textContent=tr('Orbit this layout in 3D ↗','이 배치안 3D로 보기 ↗');
   document.querySelectorAll('[data-key]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.key===key));
   document.querySelectorAll('[data-rank]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.rank)===rank));
   $('mobileSelect').value=key;$('mobileIcon').innerHTML=icon(site);
